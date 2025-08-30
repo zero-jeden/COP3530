@@ -1,0 +1,14 @@
+vector<string> flattened(vector<vector<string> > const &target) {
+  vector<string> result; //1
+  map<string, int> intermediate; //1
+  for (int i = 0; i < target.size(); i++) { // i
+    for (int j = 0; j < target[i].size(); j++) { //j
+
+      intermediate[target[i][j]]++; //cpp reference states adding to a map is log n
+    }
+  }
+  for (auto it = intermediate.begin(); it != intermediate.end(); it++) {
+    result.push_back(it->first);
+  }
+return result;
+}
